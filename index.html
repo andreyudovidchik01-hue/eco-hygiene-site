@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гигиена окружающей среды | Интерактивный модуль</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap');
+
+    :root {
+        --primary: #2E7D32; /* Лесной зеленый */
+        --secondary: #81C784;
+        --accent: #FF6F00;
+        --bg: #F1F8E9;
+        --text: #1B5E20;
+        --white: #ffffff;
+        --card-shadow: 0 10px 30px rgba(46, 125, 50, 0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Open Sans', sans-serif; background-color: var(--bg); color: #333; line-height: 1.6; scroll-behavior: smooth; }
+    h1, h2, h3 { font-family: 'Montserrat', sans-serif; color: var(--primary); }
+
+    /* NAV */
+    nav { position: fixed; top: 0; width: 100%; height: 70px; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); display: flex; justify-content: space-between; align-items: center; padding: 0 5%; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .logo { font-weight: 800; font-size: 1.4rem; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; list-style: none; overflow-x: auto; max-width: 60%; white-space: nowrap; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { text-decoration: none; color: #555; font-weight: 600; transition: 0.3s; font-size: 0.9rem; }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* HERO */
+    .hero { min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 100px 5% 50px; background: linear-gradient(135deg, #e8f5e9 0%, #ffffff 100%); position: relative; overflow: hidden; text-align: center; }
+    .hero::before { content: ''; position: absolute; top: -10%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(129,199,132,0.3) 0%, transparent 70%); border-radius: 50%; }
+    .hero-content { max-width: 800px; z-index: 2; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 20px; line-height: 1.2; }
+    .hero p { font-size: 1.2rem; color: #555; margin-bottom: 40px; }
+    .btn-start { padding: 15px 40px; background: var(--primary); color: white; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.3s; box-shadow: 0 10px 20px rgba(46,125,50,0.3); text-decoration: none; display: inline-block; }
+    .btn-start:hover { transform: translateY(-3px); background: #1B5E20; }
+
+    /* CONTENT */
+    .container { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+    .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 40px; position: relative; padding-top: 20px; }
+    .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent); margin: 15px auto 0; border-radius: 2px; }
+
+    /* CARDS GRID */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-bottom: 60px; }
+    .card { background: var(--white); border-radius: 20px; padding: 30px; box-shadow: var(--card-shadow); transition: 0.3s; border-top: 5px solid var(--secondary); }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(46, 125, 50, 0.15); }
+    .card h3 { font-size: 1.3rem; margin-bottom: 15px; color: var(--text); display: flex; align-items: center; gap: 10px; }
+    .card ul { padding-left: 20px; color: #555; }
+    .card li { margin-bottom: 8px; }
+
+    /* TABLES */
+    .table-wrap { overflow-x: auto; margin-bottom: 50px; border-radius: 15px; box-shadow: var(--card-shadow); background: white; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th { background: var(--primary); color: white; padding: 15px; text-align: left; font-weight: 600; }
+    td { padding: 12px 15px; border-bottom: 1px solid #eee; color: #444; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) { background-color: #f9fdf9; }
+    tr:hover { background-color: #f1f8e9; }
+    caption { padding: 15px; font-weight: bold; color: var(--primary); text-align: left; font-size: 1.1rem; }
+
+    /* LAB PLACEHOLDER */
+    .lab-section { background: white; border-radius: 24px; padding: 40px; text-align: center; border: 2px dashed var(--secondary); margin-top: 40px; }
+    .lab-placeholder { height: 150px; display: flex; align-items: center; justify-content: center; background: #f9f9f9; border-radius: 15px; color: #999; font-weight: 600; margin-top: 20px; }
+
+    /* LOADING & ERROR */
+    .loading, .error { text-align: center; padding: 100px; font-size: 1.2rem; }
+    .spinner { width: 50px; height: 50px; border: 5px solid #eee; border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error { color: #c62828; background: #ffebee; border-radius: 15px; margin: 20px; }
+
+    footer { background: var(--primary); color: white; text-align: center; padding: 40px 20px; margin-top: 50px; font-size: 0.9rem; }
+
+    @media (max-width: 768px) {
+        .nav-links { display: none; } /* Скрываем меню на мобильных для простоты */
+        .hero h1 { font-size: 2rem; }
+        .container { padding: 40px 15px; }
+        .card { padding: 20px; }
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">🌿 Эко<span>Среда</span></div>
+    <ul class="nav-links" id="nav-list"></ul>
+</nav>
+
+<section class="hero" id="intro">
+    <div class="hero-content">
+        <h1>Гигиена окружающей среды</h1>
+        <p>Интерактивное изучение влияния воздуха, воды и почвы на здоровье человека. Факты, нормативы и виртуальная лаборатория.</p>
+        <a href="#content-area" class="btn-start">Начать исследование</a>
+    </div>
+</section>
+
+<div id="content-area" class="container">
+    <div class="loading">
+        <div class="spinner"></div>
+        <p>Чтение файла gigiena_okruzhayushchey_sredy.txt...</p>
+    </div>
+</div>
+
+<footer>© 2026 Учебный модуль «Гигиена окружающей среды». Для образовательных целей.</footer>
+
+<script>
+const FILE_NAME = 'gigiena_okruzhayushchey_sredy.txt';
+
+async function init() {
+    try {
+        const res = await fetch(FILE_NAME);
+        if (!res.ok) throw new Error("Файл не найден");
+        const text = await res.text();
+        parseAndRender(text);
+    } catch (err) {
+        document.getElementById('content-area').innerHTML = `
+            <div class="error">
+                ❌ Ошибка: ${err.message}<br><br>
+                Убедитесь, что файл <b>${FILE_NAME}</b> лежит рядом с index.html.<br>
+                Если вы открыли файл локально (file://), браузер может блокировать чтение. 
+                Используйте GitHub Pages или Live Server.
+            </div>`;
+    }
+}
+
+function parseAndRender(text) {
+    const lines = text.split('\n');
+    const sections = [];
+    let currentSection = null;
+    let currentCard = null;
+    let currentTable = null;
+
+    // Парсер "на лету"
+    for (let i = 0; i < lines.length; i++) {
+        let line = lines[i].trim();
+        if (!line) continue;
+
+        // 1. Заголовки разделов (РАЗДЕЛ X.X или ГЛАВА X)
+        if (line.startsWith('РАЗДЕЛ') || line.startsWith('ГЛАВА')) {
+            if (currentSection) sections.push(currentSection);
+            currentSection = { title: line.replace(/^[=\s]+|[=\s]+$/g, ''), type: 'section', cards: [], tables: [] };
+            currentCard = null; currentTable = null;
+            continue;
+        }
+
+        // 2. Карточки [Карточка] Название
+        if (line.startsWith('[Карточка]')) {
+            if (currentSection) {
+                currentCard = { title: line.replace('[Карточка]', '').trim(), content: '' };
+                currentSection.cards.push(currentCard);
+                currentTable = null;
+            }
+            continue;
+        }
+
+        // 3. Таблицы [Таблица X.X] Название
+        if (line.startsWith('[Таблица')) {
+            if (currentSection) {
+                currentTable = { title: line.replace(/^\[Таблица.*?\]\s*/, ''), rows: [] };
+                currentSection.tables.push(currentTable);
+                currentCard = null;
+            }
+            continue;
+        }
+
+        // 4. Разделитель ====================
+        if (line.startsWith('====')) {
+            currentCard = null; currentTable = null;
+            continue;
+        }
+
+        // 5. Распределение контента
+        if (currentTable) {
+            // Обработка строк таблицы (разделитель |)
+            if (line.includes('|')) {
+                currentTable.rows.push(line.split('|').map(c => c.trim()));
+            }
+        } else if (currentCard) {
+            // Контент карточки (списки или текст)
+            if (line.startsWith('- ') || line.match(/^\d+\./)) {
+                currentCard.content += `<li>${line.replace(/^[-\d.]+\s*/, '')}</li>`;
+            } else {
+                currentCard.content += `<p>${line}</p>`;
+            }
+        } else if (currentSection && !line.startsWith('Полный комплект')) {
+            // Вводный текст раздела
+            if (!currentSection.intro) currentSection.intro = '';
+            currentSection.intro += `<p>${line}</p>`;
+        }
+    }
+    if (currentSection) sections.push(currentSection);
+
+    renderHTML(sections);
+}
+
+function renderHTML(sections) {
+    const container = document.getElementById('content-area');
+    const navList = document.getElementById('nav-list');
+    let html = '';
+    let navHtml = '<li><a href="#intro">Главная</a></li>';
+
+    sections.forEach((sec, idx) => {
+        const secId = `sec-${idx}`;
+        
+        // Добавляем в навигацию (только основные разделы)
+        if (sec.title.includes('РАЗДЕЛ')) {
+            const shortTitle = sec.title.split('. ')[1] || sec.title;
+            navHtml += `<li><a href="#${secId}">${shortTitle.substring(0, 20)}...</a></li>`;
+        }
+
+        html += `<section id="${secId}" style="margin-bottom: 80px;">`;
+        html += `<h2 class="section-title">${sec.title}</h2>`;
+        
+        if (sec.intro) html += `<div style="margin-bottom:30px;font-size:1.1rem;color:#444;">${sec.intro}</div>`;
+
+        // Рендер карточек
+        if (sec.cards.length) {
+            html += `<div class="grid">`;
+            sec.cards.forEach(card => {
+                const listContent = card.content.includes('<li>') ? `<ul>${card.content}</ul>` : card.content;
+                html += `
+                <div class="card">
+                    <h3>📄 ${card.title}</h3>
+                    ${listContent}
+                </div>`;
+            });
+            html += `</div>`;
+        }
+
+        // Рендер таблиц
+        if (sec.tables.length) {
+            sec.tables.forEach(tbl => {
+                if (tbl.rows.length === 0) return;
+                html += `<div class="table-wrap"><table><caption>${tbl.title}</caption>`;
+                
+                // Первая строка - заголовок
+                if (tbl.rows[0]) {
+                    html += `<thead><tr>${tbl.rows[0].map(c => `<th>${c}</th>`).join('')}</tr></thead>`;
+                    html += `<tbody>`;
+                    for (let r = 1; r < tbl.rows.length; r++) {
+                        html += `<tr>${tbl.rows[r].map(c => `<td>${c}</td>`).join('')}</tr>`;
+                    }
+                    html += `</tbody>`;
+                }
+                html += `</table></div>`;
+            });
+        }
+
+        html += `</section>`;
+    });
+
+    // Добавляем блок лаборатории в конец
+    html += `
+    <section class="lab-section">
+        <h2 style="color:var(--primary);margin-bottom:10px;">🧪 Виртуальная Лаборатория</h2>
+        <p>Здесь будут размещены интерактивные симуляторы очистки воды и анализа воздуха.</p>
+        <div class="lab-placeholder">Модуль "Анализ качества воды" загружается...</div>
+    </section>`;
+
+    container.innerHTML = html;
+    navList.innerHTML = navHtml;
+
+    // Плавный скролл для навигации
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+}
+
+init();
+</script>
+</body>
+</html>

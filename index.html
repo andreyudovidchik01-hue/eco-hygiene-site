@@ -5,396 +5,400 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Гигиена окружающей среды | Интерактивный модуль</title>
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Open+Sans:wght@400;600;700&display=swap');
+:root{
+  --g900:#1b5e20; --g700:#2e7d32; --g500:#43a047; --g100:#e8f5e9; --g50:#f1f8e9;
+  --o700:#e65100; --o500:#ff6d00; --o100:#fff3e0;
+  --b700:#1565c0; --b100:#e3f2fd;
+  --r700:#c62828; --r100:#ffebee;
+  --bg:#f4f9f0; --ink:#2b2b2b; --muted:#5f6b5c; --line:#e3ead9;
+  --shadow:0 8px 30px rgba(46,125,50,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif}
 
-    :root {
-        --primary: #2E7D32;
-        --secondary: #81C784;
-        --accent: #FF6F00;
-        --bg: #F1F8E9;
-        --text: #1B5E20;
-        --white: #ffffff;
-        --shadow: 0 10px 40px rgba(46, 125, 50, 0.15);
-    }
+/* Прогресс чтения */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--g500),var(--o500));z-index:1200;transition:width .15s}
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { 
-        font-family: 'Open Sans', sans-serif; 
-        background-color: var(--bg); 
-        color: #333; 
-        overflow: hidden; /* Блокируем скролл для режима презентации */
-        height: 100vh;
-    }
+/* Шапка */
+header.top{position:sticky;top:0;z-index:1100;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:'Montserrat';font-weight:900;font-size:1.25rem;color:var(--g700);white-space:nowrap}
+.logo span{color:var(--o700)}
+.top nav{display:flex;gap:6px;flex-wrap:wrap;font-size:.85rem}
+.top nav a{text-decoration:none;color:var(--muted);font-weight:700;padding:6px 12px;border-radius:20px;transition:.25s;white-space:nowrap}
+.top nav a:hover,.top nav a.active{background:var(--g100);color:var(--g900)}
 
-    /* NAV */
-    nav { 
-        position: fixed; top: 0; width: 100%; height: 60px; 
-        background: rgba(255,255,255,0.98); backdrop-filter: blur(10px);
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 0 5%; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    }
-    .logo { font-weight: 800; font-size: 1.3rem; color: var(--primary); display: flex; align-items: center; gap: 8px; }
-    .logo span { color: var(--accent); }
-    .slide-counter { font-weight: 700; color: var(--gray); font-size: 0.9rem; background: #eee; padding: 5px 12px; border-radius: 20px;}
+/* Обёртка */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
-    /* SLIDE CONTAINER */
-    .presentation-area {
-        height: calc(100vh - 60px);
-        margin-top: 60px;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-    }
+/* HERO */
+.hero{padding:70px 24px 50px;text-align:center;background:
+  radial-gradient(900px 400px at 80% -10%,rgba(129,199,132,.25),transparent),
+  radial-gradient(700px 380px at 10% 110%,rgba(255,109,0,.10),transparent)}
+.hero .badge{display:inline-block;background:var(--g100);color:var(--g700);font-weight:800;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;padding:8px 18px;border-radius:30px;margin-bottom:22px}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3.1rem);color:var(--g900);line-height:1.15;max-width:900px;margin:0 auto 18px}
+.hero p{max-width:780px;margin:0 auto 30px;font-size:1.08rem;color:var(--muted)}
+.hero .cta{display:inline-block;padding:14px 36px;border-radius:40px;background:linear-gradient(135deg,var(--g500),var(--g700));color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 26px rgba(46,125,50,.35);transition:.25s}
+.hero .cta:hover{transform:translateY(-3px)}
 
-    .slide {
-        position: absolute;
-        width: 100%; max-width: 1100px; height: 100%;
-        background: var(--white);
-        border-radius: 24px;
-        box-shadow: var(--shadow);
-        padding: 50px 60px;
-        opacity: 0;
-        transform: translateX(50px);
-        transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-        pointer-events: none;
-        overflow-y: auto; /* Скролл внутри слайда если контент не влезает */
-        display: flex; flex-direction: column;
-    }
+/* СЕКЦИЯ = «экран» как на слайде */
+section.block{padding:56px 0 20px}
+.block-head{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.block-num{flex-shrink:0;width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;background:var(--g100)}
+.block-head h2{font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--g900);line-height:1.25}
+.block-rule{height:4px;width:70px;border-radius:4px;background:var(--o500);margin:14px 0 26px}
+.intro-text{font-size:1.06rem;color:#3c463a;max-width:900px;margin-bottom:14px}
+.intro-list{max-width:900px;margin:0 0 26px;padding-left:22px}
+.intro-list li{margin-bottom:10px;color:#3c463a}
+.intro-list b,.intro-list strong{color:var(--g900)}
 
-    .slide.active {
-        opacity: 1; transform: translateX(0); pointer-events: all; z-index: 10;
-    }
+/* Сетка карточек */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px;margin-bottom:26px}
+.card{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:var(--shadow);border-top:5px solid var(--g500);transition:.25s}
+.card:hover{transform:translateY(-4px)}
+.card:nth-child(3n+2){border-top-color:var(--o500)}
+.card:nth-child(3n+3){border-top-color:var(--b700)}
+.card h3{font-size:1.12rem;color:var(--g900);margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
+.card h3 .dot{width:10px;height:10px;border-radius:50%;background:var(--o500);margin-top:6px;flex-shrink:0}
+.card ul{list-style:none}
+.card li{position:relative;padding-left:22px;margin-bottom:12px;font-size:.97rem;color:#444}
+.card li::before{content:'▸';position:absolute;left:2px;top:0;color:var(--g500);font-weight:800}
+.card li b{color:var(--g900)}
 
-    /* TYPOGRAPHY & LAYOUT INSIDE SLIDE */
-    h2 { font-family: 'Montserrat', sans-serif; color: var(--primary); font-size: 2.2rem; margin-bottom: 30px; line-height: 1.2; }
-    h3 { color: var(--text); font-size: 1.4rem; margin: 25px 0 15px; border-left: 4px solid var(--accent); padding-left: 15px; }
-    p { font-size: 1.1rem; line-height: 1.7; margin-bottom: 15px; color: #444; }
-    
-    /* GRID FOR CARDS/TEXT */
-    .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px; }
-    .full-width { grid-column: 1 / -1; }
-    
-    .highlight-box {
-        background: linear-gradient(135deg, #e8f5e9, #fff);
-        border-left: 5px solid var(--primary);
-        padding: 20px; border-radius: 12px; margin-bottom: 20px;
-    }
+/* Таблицы */
+.table-box{background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:30px}
+.table-box .t-head{padding:18px 26px 6px}
+.table-box .t-head h4{color:var(--g900);font-size:1.08rem}
+.table-box .t-note{padding:2px 26px 14px;font-size:.86rem;color:var(--muted)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{background:var(--g700);color:#fff;padding:12px 18px;text-align:left;font-size:.9rem;font-weight:700;position:sticky;top:0}
+td{padding:10px 18px;border-bottom:1px solid #eef3ea;font-size:.92rem;color:#444}
+tr:nth-child(even) td{background:#f8fbf5}
+tr:hover td{background:var(--g50)}
+td:first-child{font-weight:600;color:var(--g900)}
 
-    /* TABLES */
-    .table-container { 
-        background: white; border-radius: 12px; overflow: hidden; 
-        box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-top: 20px; 
-        border: 1px solid #eee;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-    th { background: var(--primary); color: white; padding: 12px 15px; text-align: left; font-weight: 600; }
-    td { padding: 10px 15px; border-bottom: 1px solid #f0f0f0; color: #555; }
-    tr:nth-child(even) { background-color: #fafafa; }
-    tr:hover { background-color: #f1f8e9; }
+/* Факт-врезки */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:10px 0 30px}
+.fact{border-radius:16px;padding:22px;color:#fff}
+.fact .big{font-family:'Montserrat';font-weight:900;font-size:1.9rem;margin-bottom:6px}
+.fact p{font-size:.9rem;opacity:.95}
+.fact.f1{background:linear-gradient(135deg,var(--g500),var(--g700))}
+.fact.f2{background:linear-gradient(135deg,var(--o500),var(--o700))}
+.fact.f3{background:linear-gradient(135deg,var(--b700),#0d47a1)}
+.fact.f4{background:linear-gradient(135deg,#6a1b9a,#4a148c)}
 
-    /* NAVIGATION BUTTONS */
-    .nav-controls {
-        position: fixed; bottom: 30px; right: 40px; display: flex; gap: 15px; z-index: 100;
-    }
-    .btn-nav {
-        width: 50px; height: 50px; border-radius: 50%; border: none;
-        background: var(--primary); color: white; font-size: 1.5rem;
-        cursor: pointer; box-shadow: 0 5px 15px rgba(46,125,50,0.4);
-        transition: 0.3s; display: flex; align-items: center; justify-content: center;
-    }
-    .btn-nav:hover { transform: scale(1.1); background: var(--accent); }
-    .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+/* Лаборатория */
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:30px}
+@media(max-width:900px){.lab-grid{grid-template-columns:1fr}}
+.lab-card{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:28px}
+.lab-card h3{color:var(--g900);font-size:1.15rem;margin-bottom:8px}
+.lab-card .desc{font-size:.92rem;color:var(--muted);margin-bottom:18px}
+.stage{height:190px;border-radius:14px;position:relative;overflow:hidden;background:#cfe8c9;transition:1s;border:1px solid var(--line)}
+.stage .sky{position:absolute;inset:0;transition:1s}
+.stage .city{position:absolute;bottom:0;left:0;right:0;height:55%;display:flex;align-items:flex-end;gap:6px;padding:0 14px}
+.stage .bld{background:#546e7a;border-radius:4px 4px 0 0;flex:1;transition:.5s}
+.stage .smoke{position:absolute;bottom:55%;left:20%;width:34px;height:34px;border-radius:50%;background:rgba(90,90,90,.8);transition:2s;filter:blur(4px)}
+.aqi-line{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-weight:700}
+.aqi-val{font-family:'Montserrat';font-size:1.5rem}
+input[type=range]{width:100%;accent-color:var(--o500);margin:10px 0}
+.btn{padding:11px 26px;border:none;border-radius:30px;font-family:'Open Sans';font-weight:800;font-size:.92rem;cursor:pointer;transition:.25s}
+.btn-g{background:var(--g500);color:#fff}
+.btn-o{background:var(--o500);color:#fff}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+/* вода */
+.wstage{height:190px;border-radius:14px;background:linear-gradient(#e3f2fd,#bbdefb);position:relative;overflow:hidden;border:1px solid var(--line)}
+.wbody{position:absolute;inset:0;transition:2s}
+.particle{position:absolute;width:7px;height:7px;border-radius:50%;background:#5d4037;transition:3s}
+.wsteps{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.wstep{font-size:.78rem;font-weight:700;padding:7px 14px;border-radius:20px;background:#eee;color:#888;transition:.4s}
+.wstep.done{background:var(--g100);color:var(--g700)}
+.wstep.now{background:var(--o100);color:var(--o700);box-shadow:0 0 0 2px var(--o500)}
+.wstatus{margin-top:12px;font-weight:700;color:var(--g900);min-height:22px;font-size:.92rem}
 
-    /* LAB INTERACTIVE */
-    .lab-sim {
-        background: #f9f9f9; border: 2px dashed var(--secondary); border-radius: 20px;
-        padding: 30px; text-align: center; margin-top: 20px;
-    }
-    .sim-stage { height: 150px; background: #e3f2fd; border-radius: 10px; margin: 20px 0; position: relative; overflow: hidden; transition: 0.5s; }
-    .sim-water { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: rgba(33, 150, 243, 0.3); transition: 1s; }
-    .sim-particles { position: absolute; width: 100%; height: 100%; }
-    .particle { position: absolute; width: 6px; height: 6px; background: #5d4037; border-radius: 50%; opacity: 0.7; }
-    
-    .lab-btn {
-        padding: 12px 30px; background: var(--accent); color: white; border: none;
-        border-radius: 30px; font-weight: 700; cursor: pointer; transition: 0.3s;
-    }
-    .lab-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,111,0,0.4); }
+/* Квиз */
+.quiz-card{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:34px;max-width:780px}
+.quiz-q{font-size:1.12rem;font-weight:700;color:var(--g900);margin-bottom:20px}
+.quiz-q .qn{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--o700);color:#fff;align-items:center;justify-content:center;margin-right:10px;font-size:.9rem}
+.qopts{display:flex;flex-direction:column;gap:11px}
+.qopt{text-align:left;padding:14px 20px;border:2px solid var(--line);border-radius:13px;background:#fff;font:600 .97rem 'Open Sans';cursor:pointer;transition:.25s}
+.qopt:hover:not(:disabled){border-color:var(--g500);background:var(--g50)}
+.qopt.ok{border-color:var(--g500);background:var(--g100);color:var(--g900)}
+.qopt.no{border-color:var(--r700);background:var(--r100);color:var(--r700)}
+.qopt:disabled{cursor:default}
+.qexp{margin-top:16px;padding:15px 20px;background:var(--g50);border-left:4px solid var(--g500);border-radius:10px;font-size:.92rem;color:var(--g900);display:none}
+.qexp.show{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.qcount{font-weight:700;color:var(--muted);font-size:.9rem}
+.qfinal{text-align:center;padding:20px}
+.qfinal .score{font-family:'Montserrat';font-weight:900;font-size:3.4rem;background:linear-gradient(135deg,var(--g500),var(--o500));-webkit-background-clip:text;background-clip:text;color:transparent}
 
-    /* LOADING */
-    .loading-screen {
-        position: fixed; top:0; left:0; width:100%; height:100%; background: var(--bg);
-        display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2000;
-    }
-    .spinner { width: 60px; height: 60px; border: 6px solid #eee; border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+/* Появление */
+.reveal{opacity:0;transform:translateY(22px);transition:.6s}
+.reveal.vis{opacity:1;transform:none}
 
-    @media (max-width: 768px) {
-        .slide { padding: 30px 20px; }
-        .content-grid { grid-template-columns: 1fr; }
-        h2 { font-size: 1.6rem; }
-        .nav-controls { bottom: 20px; right: 20px; }
-    }
+footer{margin-top:70px;background:var(--g900);color:rgba(255,255,255,.85);text-align:center;padding:34px 20px;font-size:.9rem}
+footer small{display:block;margin-top:8px;opacity:.6;font-size:.78rem}
+
+.err{background:var(--r100);color:var(--r700);border-left:5px solid var(--r700);padding:26px;border-radius:14px;margin:40px 0;font-weight:600}
+.loader{text-align:center;padding:100px 20px}
+.spin{width:52px;height:52px;border:5px solid var(--line);border-top-color:var(--g500);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 16px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:700px){.top nav{display:none}.cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 
-<nav>
-    <div class="logo">🌿 Эко<span>Среда</span></div>
-    <div class="slide-counter" id="slide-counter">1 / 10</div>
-</nav>
+<header class="top"><div class="top-in">
+  <div class="logo">🌿 Эко<span>Среда</span></div>
+  <nav id="topnav"></nav>
+</div></header>
 
-<div class="presentation-area" id="slides-container">
-    <!-- Слайды генерируются JS -->
-</div>
+<div id="app"><div class="loader"><div class="spin"></div><p>Загрузка учебного модуля…</p></div></div>
 
-<div class="nav-controls">
-    <button class="btn-nav" id="prev-btn" onclick="changeSlide(-1)">←</button>
-    <button class="btn-nav" id="next-btn" onclick="changeSlide(1)">→</button>
-</div>
-
-<div class="loading-screen" id="loader">
-    <div class="spinner"></div>
-    <p style="font-weight:600; color:var(--primary)">Загрузка учебного модуля...</p>
-</div>
+<footer>© 2026 · Гигиена окружающей среды · Учебный интерактивный модуль
+<small>Материал носит образовательный характер. Для медицинских рекомендаций обращайтесь к специалисту.</small></footer>
 
 <script>
-const FILE_NAME = 'gigiena_okruzhayushchey_sredy.txt';
-let slidesData = [];
-let currentSlide = 0;
+/* ============ ПАРСЕР ФАЙЛА ============ */
+const FILE='gigiena_okruzhayushchey_sredy.txt';
+const SKIP=[/Полный комплект текстов/,/This is for informational/];
 
-// Инициализация
-async function init() {
-    try {
-        const res = await fetch(FILE_NAME);
-        if (!res.ok) throw new Error("Файл не найден");
-        const text = await res.text();
-        parseAndBuildSlides(text);
-        document.getElementById('loader').style.display = 'none';
-        renderSlides();
-        updateNav();
-        
-        // Управление с клавиатуры
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight') changeSlide(1);
-            if (e.key === 'ArrowLeft') changeSlide(-1);
-        });
-    } catch (err) {
-        document.getElementById('loader').innerHTML = `<div style="color:#c62828;text-align:center;padding:20px;">❌ ${err.message}<br>Проверьте имя файла и запуск через сервер.</div>`;
+function parse(text){
+  const lines=text.split('\n');
+  const doc={chapter:'',intro:[],sections:[]};
+  let cur=null,card=null,table=null;
+  const div=l=>/^=+$/.test(l);
+  const secT=l=>/^(ВВЕДЕНИЕ|РАЗДЕЛ|БЛОК)/.test(l);
+  const skip=l=>SKIP.some(r=>r.test(l));
+
+  for(const raw of lines){
+    const l=raw.trim();
+    if(!l||skip(l))continue;
+    if(l.startsWith('ГЛАВА')){doc.chapter=l;continue;}
+    if(div(l))continue;
+    if(secT(l)){
+      cur={title:l,intro:[],cards:[],tables:[]};
+      card=null;table=null;doc.sections.push(cur);continue;
     }
+    if(l.startsWith('[Карточка]')){
+      card={title:l.replace('[Карточка]','').trim(),points:[]};
+      (cur||(cur={title:'',intro:[],cards:[],tables:[]},doc.sections.push(cur))).cards.push(card);
+      table=null;continue;
+    }
+    if(l.startsWith('[Таблица')){
+      table={title:l.replace(/^\[Таблица[^\]]*\]\s*/,''),note:'',rows:[]};
+      (cur||(cur={title:'',intro:[],cards:[],tables:[]},doc.sections.push(cur))).tables.push(table);
+      card=null;continue;
+    }
+    if(table){
+      if(l.includes('|'))table.rows.push(l.split('|').map(c=>c.trim()));
+      else table.note+=(table.note?' ':'')+l;
+      continue;
+    }
+    if(card){
+      if(/^[-•]/.test(l)||/^\d+\./.test(l))card.points.push(l.replace(/^[-•]\s*/,'').replace(/^\d+\.\s*/,''));
+      else card.points.push(l);
+      continue;
+    }
+    const tgt=cur?cur.intro:doc.intro;
+    if(/^[-•]/.test(l)||/^\d+\./.test(l))tgt.push({t:'li',x:l.replace(/^[-•]\s*/,'').replace(/^\d+\.\s*/,'')});
+    else tgt.push({t:'p',x:l});
+  }
+  return doc;
 }
 
-// Парсер и сборщик слайдов
-function parseAndBuildSlides(text) {
-    const lines = text.split('\n');
-    let currentChapter = '';
-    let bufferText = '';
-    let bufferCards = [];
-    let bufferTables = [];
+/* ============ РЕНДЕР ============ */
+const ICONS={'ВВЕДЕНИЕ':'🤝','РАЗДЕЛ 1.1':'💨','РАЗДЕЛ 1.2':'💧','РАЗДЕЛ 1.3':'🌱','БЛОК САМОПРОВЕРКИ':'📝'};
+const icon=t=>{for(const k in ICONS)if(t.startsWith(k))return ICONS[k];return '📄';};
+const short=t=>t.replace(/^(ВВЕДЕНИЕ|РАЗДЕЛ\s*[\d.]+|БЛОК САМОПРОВЕРКИ)[:.]*\s*/,'').slice(0,26);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// выделение "Термин:" в начале пункта
+const fmt=s=>{const m=s.match(/^([А-ЯЁ][^:]{0,60}):\s(.+)$/);return m?`<b>${esc(m[1])}:</b> ${esc(m[2])}`:esc(s);};
 
-    function flushContent() {
-        if (!currentChapter) return;
-        
-        // 1. Титульный слайд главы
-        slidesData.push({ type: 'title', title: currentChapter });
+function render(doc){
+  const app=document.getElementById('app');
+  const nav=document.getElementById('topnav');
+  let h='';
 
-        // 2. Вводный текст (если есть)
-        if (bufferText.trim()) {
-            slidesData.push({ type: 'text', title: 'Введение', content: bufferText });
-        }
+  h+=`<div class="hero"><div class="badge">Гигиена · Окружающая среда</div>
+      <h1>${esc(doc.chapter)}</h1>${doc.intro.map(b=>`<p>${fmt(b.x)}</p>`).join('')}
+      <a class="cta" href="#sec-0">Начать изучение ↓</a></div>`;
 
-        // 3. Карточки (разбиваем длинные на части)
-        for (let i = 0; i < bufferCards.length; i += 2) {
-            const chunk = bufferCards.slice(i, i+2);
-            slidesData.push({ type: 'cards', items: chunk });
-        }
-
-        // 4. Таблицы (каждая таблица - отдельный слайд)
-        bufferTables.forEach(tbl => {
-            slidesData.push({ type: 'table', title: tbl.title, rows: tbl.rows });
-        });
-
-        // Очистка буферов
-        bufferText = ''; bufferCards = []; bufferTables = [];
+  doc.sections.forEach((s,i)=>{
+    nav.innerHTML+=`<a href="#sec-${i}">${icon(s.title)} ${esc(short(s.title))}</a>`;
+    h+=`<section class="block" id="sec-${i}"><div class="wrap">
+      <div class="block-head reveal"><div class="block-num">${icon(s.title)}</div><h2>${esc(s.title)}</h2></div>
+      <div class="block-rule reveal"></div>`;
+    const ps=s.intro.filter(b=>b.t==='p').map(b=>`<p class="intro-text reveal">${fmt(b.x)}</p>`).join('');
+    const li=s.intro.filter(b=>b.t==='li');
+    const ul=li.length?`<ul class="intro-list reveal">${li.map(b=>`<li>${fmt(b.x)}</li>`).join('')}</ul>`:'';
+    h+=ps+ul;
+    if(s.cards.length){
+      h+=`<div class="cards">`;
+      s.cards.forEach(c=>h+=`<div class="card reveal"><h3><span class="dot"></span>${esc(c.title)}</h3><ul>${c.points.map(p=>`<li>${fmt(p)}</li>`).join('')}</ul></div>`);
+      h+=`</div>`;
     }
-
-    let currentCard = null;
-    let currentTable = null;
-
-    for (let line of lines) {
-        line = line.trim();
-        if (!line) continue;
-
-        // Глава
-        if (line.startsWith('ГЛАВА')) {
-            currentChapter = line.replace(/^[=\s]+|[=\s]+$/g, '');
-            continue;
-        }
-
-        // Разделитель
-        if (line.startsWith('====')) {
-            flushContent();
-            continue;
-        }
-
-        // Карточка
-        if (line.startsWith('[Карточка]')) {
-            currentCard = { title: line.replace('[Карточка]', '').trim(), points: [] };
-            bufferCards.push(currentCard);
-            currentTable = null;
-            continue;
-        }
-
-        // Таблица
-        if (line.startsWith('[Таблица')) {
-            currentTable = { title: line.replace(/^\[Таблица.*?\]\s*/, ''), rows: [] };
-            bufferTables.push(currentTable);
-            currentCard = null;
-            continue;
-        }
-
-        // Распределение контента
-        if (currentTable && line.includes('|')) {
-            currentTable.rows.push(line.split('|').map(c => c.trim()));
-        } else if (currentCard && (line.startsWith('- ') || line.match(/^\d+\./))) {
-            currentCard.points.push(line.replace(/^[-\d.]+\s*/, ''));
-        } else if (!currentCard && !currentTable && currentChapter) {
-            bufferText += `<p>${line}</p>`;
-        }
-    }
-    flushContent(); // Финальный сброс
-}
-
-// Рендер слайдов
-function renderSlides() {
-    const container = document.getElementById('slides-container');
-    container.innerHTML = '';
-
-    slidesData.forEach((data, index) => {
-        const slide = document.createElement('div');
-        slide.className = `slide ${index === 0 ? 'active' : ''}`;
-        slide.id = `slide-${index}`;
-
-        if (data.type === 'title') {
-            slide.innerHTML = `
-                <div style="margin:auto; text-align:center;">
-                    <div style="font-size:5rem; margin-bottom:20px;">🌍</div>
-                    <h2 style="font-size:3rem; color:var(--primary)">${data.title}</h2>
-                    <p style="font-size:1.3rem; color:#666; margin-top:20px;">Интерактивный учебный модуль<br>Нажмите → для начала</p>
-                </div>
-            `;
-        } else if (data.type === 'text') {
-            slide.innerHTML = `<h2>${data.title}</h2><div style="font-size:1.15rem; line-height:1.8;">${data.content}</div>`;
-        } else if (data.type === 'cards') {
-            let cardsHtml = data.items.map(item => `
-                <div class="highlight-box">
-                    <h3 style="margin-top:0; border:none; padding:0;">${item.title}</h3>
-                    <ul style="padding-left:20px; color:#444;">
-                        ${item.points.map(p => `<li style="margin-bottom:8px;">${p}</li>`).join('')}
-                    </ul>
-                </div>
-            `).join('');
-            slide.innerHTML = `<h2>Ключевые понятия</h2><div class="content-grid">${cardsHtml}</div>`;
-        } else if (data.type === 'table') {
-            let tableRows = data.rows.map((row, i) => {
-                const tag = i === 0 ? 'th' : 'td';
-                return `<tr>${row.map(cell => `<${tag}>${cell}</${tag}>`).join('')}</tr>`;
-            }).join('');
-            slide.innerHTML = `
-                <h2>${data.title}</h2>
-                <div class="table-container">
-                    <table>${tableRows}</table>
-                </div>
-                <p style="margin-top:15px; font-size:0.9rem; color:#888;">💡 Прокрутите таблицу вправо, если она не помещается</p>
-            `;
-        } else if (data.type === 'lab') {
-            // Лаборатория (добавляется вручную в конце)
-        }
-
-        container.appendChild(slide);
+    s.tables.forEach(t=>{
+      if(!t.rows.length)return;
+      h+=`<div class="table-box reveal"><div class="t-head"><h4>📊 ${esc(t.title)}</h4></div>
+          ${t.note?`<div class="t-note">${esc(t.note)}</div>`:''}
+          <div class="table-scroll"><table>
+          <thead><tr>${t.rows[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
+          <tbody>${t.rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table></div></div>`;
     });
+    h+=`</div></section>`;
+  });
 
-    // Добавляем лабораторию в конец
-    const labSlide = document.createElement('div');
-    labSlide.className = 'slide';
-    labSlide.innerHTML = `
-        <h2>🧪 Виртуальная Лаборатория: Очистка Воды</h2>
-        <p>Проведите эксперимент по очистке загрязненной воды. Нажмите кнопку, чтобы запустить процесс коагуляции и фильтрации.</p>
-        
-        <div class="lab-sim">
-            <div class="sim-stage" id="sim-stage">
-                <div class="sim-water" id="sim-water"></div>
-                <div class="sim-particles" id="sim-particles"></div>
-            </div>
-            <div id="sim-status" style="font-weight:700; color:var(--primary); margin-bottom:15px; min-height:24px;">Статус: Вода загрязнена взвешенными частицами</div>
-            <button class="lab-btn" onclick="runLabSim()">Запустить очистку</button>
+  /* Факты + лаборатория + квиз */
+  h+=`<section class="block" id="lab"><div class="wrap">
+    <div class="block-head reveal"><div class="block-num">🔬</div><h2>Виртуальная лаборатория и факты</h2></div>
+    <div class="block-rule reveal"></div>
+    <div class="facts">
+      <div class="fact f1 reveal"><div class="big">4000 vs 40–400</div><p>лёгких ионов воздуха в 1 см³: сельская местность против промышленных городов</p></div>
+      <div class="fact f2 reveal"><div class="big">3,3 млн т</div><p>общих выбросов в атмосферу Беларуси ежегодно — главные загрязнители: пыль, оксиды углерода, серы и азота</p></div>
+      <div class="fact f3 reveal"><div class="big">1129 млн м³</div><p>сточных вод сбрасывается в поверхностные водоёмы РБ: 69 % бытовых, 28 % промышленных</p></div>
+      <div class="fact f4 reveal"><div class="big">Десятки лет</div><p>споры сибирской язвы сохраняются в почве; яйца аскариды — до года, вирусы полиомиелита — до 150 дней</p></div>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-card reveal"><h3>💨 Симулятор: город vs лес</h3>
+        <p class="desc">Двигайте ползунок — наблюдайте, как количество предприятий влияет на индекс качества воздуха (АКИ) и прозрачность неба.</p>
+        <div class="stage" id="astage"><div class="sky" id="asky"></div><div class="smoke" id="asmoke"></div>
+          <div class="city"><div class="bld" style="height:60%"></div><div class="bld" style="height:85%"></div><div class="bld" style="height:50%"></div><div class="bld" style="height:75%"></div></div></div>
+        <input type="range" id="arange" min="0" max="100" value="20">
+        <div class="aqi-line"><span>Инд. качества воздуха:</span><span class="aqi-val" id="aqi">—</span></div>
+        <div class="wstatus" id="astat"></div>
+      </div>
+      <div class="lab-card reveal"><h3>💧 Опыт: очистка воды</h3>
+        <p class="desc">Запустите этапы водоподготовки: коагуляция → отстаивание → фильтрация → обеззараживание.</p>
+        <div class="wstage" id="wstage"><div class="wbody" id="wbody"></div></div>
+        <div class="wsteps" id="wsteps">
+          <span class="wstep" data-i="0">Коагуляция</span><span class="wstep" data-i="1">Отстаивание</span><span class="wstep" data-i="2">Фильтрация</span><span class="wstep" data-i="3">Хлорирование</span>
         </div>
-    `;
-    container.appendChild(labSlide);
-    slidesData.push({type:'lab'});
+        <div class="wstatus" id="wstat">Вода загрязнена взвесью и микроорганизмами</div>
+        <button class="btn btn-g" id="wbtn" onclick="runWater()">▶ Запустить очистку</button>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block" id="quiz"><div class="wrap">
+    <div class="block-head reveal"><div class="block-num">🧠</div><h2>Тренажёр знаний</h2></div>
+    <div class="block-rule reveal"></div>
+    <div class="quiz-card reveal" id="qcard"></div>
+  </div></section>`;
+
+  app.innerHTML=h;
+  initAqi(); initQuiz(); observe();
 }
 
-// Навигация
-function changeSlide(dir) {
-    const slides = document.querySelectorAll('.slide');
-    if (currentSlide + dir >= 0 && currentSlide + dir < slides.length) {
-        slides[currentSlide].classList.remove('active');
-        currentSlide += dir;
-        slides[currentSlide].classList.add('active');
-        updateNav();
-    }
+/* ============ СИМУЛЯТОР ВОЗДУХА ============ */
+function initAqi(){
+  const r=document.getElementById('arange'),sky=document.getElementById('asky'),
+        smoke=document.getElementById('asmoke'),val=document.getElementById('aqi'),
+        stat=document.getElementById('astat');
+  function upd(){
+    const v=+r.value, aqi=Math.round(20+v*4.8);
+    sky.style.background=`linear-gradient(rgba(${120+v},${190-v*1.4},${230-v*1.6},0.0),rgba(${120+v},${190-v*1.4},${230-v*1.6},0.0)),linear-gradient(#87ceeb,#cfe8c9)`;
+    sky.style.filter=`sepia(${v*0.6}%) grayscale(${v*0.4}%)`;
+    smoke.style.opacity=v/100; smoke.style.transform=`translateY(${-v*0.9}px) scale(${0.6+v/60})`;
+    val.textContent=aqi;
+    let c='var(--g500)',t='Чисто, как в лесу 🌲';
+    if(aqi>150){c='var(--o500)';t='Вредно для чувствительных групп ⚠️';}
+    if(aqi>250){c='var(--r700)';t='Опасно! Длительное воздействие вредно ☣️';}
+    val.style.color=c; stat.textContent=t; stat.style.color=c;
+  }
+  r.addEventListener('input',upd); upd();
 }
 
-function updateNav() {
-    document.getElementById('slide-counter').textContent = `${currentSlide + 1} / ${slidesData.length + 1}`;
-    document.getElementById('prev-btn').disabled = currentSlide === 0;
-    document.getElementById('next-btn').disabled = currentSlide === slidesData.length;
+/* ============ ОПЫТ С ВОДОЙ ============ */
+let wRunning=false;
+function runWater(){
+  if(wRunning)return; wRunning=true;
+  const body=document.getElementById('wbody'),stat=document.getElementById('wstat'),
+        steps=[...document.querySelectorAll('.wstep')],btn=document.getElementById('wbtn');
+  btn.disabled=true; body.innerHTML='';
+  for(let i=0;i<40;i++){const p=document.createElement('div');p.className='particle';
+    p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';body.appendChild(p);}
+  body.style.background='rgba(121,85,72,.55)';
+  const seq=[
+    ['Коагуляция: добавлен коагулянт — частицы слипаются в хлопья…',1],
+    ['Отстаивание: хлопья оседают на дно…',2],
+    ['Фильтрация: вода проходит через фильтры…',3],
+    ['Обеззараживание хлором — вода безопасна ✅',4]
+  ];
+  let k=0;
+  function tick(){
+    if(k>=seq.length){btn.textContent='↻ Повторить';btn.disabled=false;wRunning=false;return;}
+    steps.forEach((s,i)=>{s.classList.toggle('done',i<k);s.classList.toggle('now',i===k);});
+    stat.textContent=seq[k][0];
+    const ps=body.querySelectorAll('.particle');
+    if(k===1)ps.forEach(p=>{p.style.width='14px';p.style.height='14px';});
+    if(k===2)ps.forEach(p=>{p.style.top=(80+Math.random()*15)+'%';p.style.opacity=.4;});
+    if(k===3){body.style.background='rgba(121,85,72,.15)';ps.forEach(p=>p.style.opacity=.1);}
+    if(k===4){body.style.background='rgba(33,150,243,.18)';ps.forEach(p=>p.remove());}
+    k++; setTimeout(tick,1600);
+  }
+  tick();
 }
 
-// Логика лаборатории
-function runLabSim() {
-    const stage = document.getElementById('sim-stage');
-    const water = document.getElementById('sim-water');
-    const particles = document.getElementById('sim-particles');
-    const status = document.getElementById('sim-status');
-    const btn = document.querySelector('.lab-btn');
-
-    btn.disabled = true;
-    status.textContent = "Этап 1: Добавление коагулянта...";
-    
-    // Генерация частиц
-    particles.innerHTML = '';
-    for(let i=0; i<50; i++) {
-        const p = document.createElement('div');
-        p.className = 'particle';
-        p.style.left = Math.random()*100 + '%';
-        p.style.top = Math.random()*100 + '%';
-        particles.appendChild(p);
-    }
-
-    setTimeout(() => {
-        status.textContent = "Этап 2: Образование хлопьев и отстаивание...";
-        water.style.background = "rgba(33, 150, 243, 0.6)";
-        particles.querySelectorAll('.particle').forEach(p => {
-            p.style.transition = "all 2s";
-            p.style.top = "90%";
-            p.style.opacity = "0.2";
-        });
-    }, 1500);
-
-    setTimeout(() => {
-        status.textContent = "Этап 3: Фильтрация завершена! Вода чистая.";
-        water.style.background = "rgba(33, 150, 243, 0.1)";
-        particles.innerHTML = '';
-        btn.textContent = "Повторить эксперимент";
-        btn.disabled = false;
-        btn.onclick = () => location.reload();
-    }, 4000);
+/* ============ КВИЗ ============ */
+const QUIZ=[
+ {q:'Какая относительная влажность воздуха считается оптимальной для человека?',o:['20 %','50 % (40–60 %)','80 %','100 %'],c:1,e:'Оптимальна 50 % (40–60 %). Ниже 20 % пересыхают слизистые, высокая влажность нарушает терморегуляцию.'},
+ {q:'При каком содержании кислорода в воздухе наступает смерть?',o:['17 %','11 %','7–8 %','20 %'],c:2,e:'Снижение до 17 % учащает пульс, до 11 % снижает работоспособность, до 7–8 % ведёт к смерти.'},
+ {q:'Какая жёсткость воды оптимальна для питья?',o:['0,5–1 мг·экв/л','1,5–7 мг·экв/л','10–15 мг·экв/л','любая'],c:1,e:'Оптимальная жёсткость 1,5–7 мг·экв/л; выше 10 повышает риск мочекаменной болезни.'},
+ {q:'Сколько лёгких ионов в 1 см³ воздуха в промышленных городах?',o:['4000','1000–2000','40–400','0'],c:2,e:'В сельской местности ~4000, в промышленных городах — от 40 до 400 ионов в 1 см³.'},
+ {q:'Радиус первого пояса зоны санитарной охраны для подземного источника?',o:['5–10 м','30–50 м','200 м','1 км'],c:1,e:'Для подземного источника — 30–50 м; для открытого водоёма 200 м вверх и 100 м вниз по течению.'},
+ {q:'Сколько лет в почве сохраняются споры сибирской язвы?',o:['несколько дней','до 100 дней','до года','десятки лет'],c:3,e:'Яйца аскариды — до года, вирусы полиомиелита — до 150 дней, споры сибирской язвы — десятки лет.'}
+];
+function initQuiz(){
+  let i=0,score=0;const card=document.getElementById('qcard');
+  function draw(){
+    const q=QUIZ[i];
+    card.innerHTML=`<div class="quiz-q"><span class="qn">${i+1}</span>${q.q}</div>
+      <div class="qopts">${q.o.map((o,j)=>`<button class="qopt" data-j="${j}">${o}</button>`).join('')}</div>
+      <div class="qexp" id="qexp">${q.e}</div>
+      <div class="qnav"><span class="qcount">${i+1} / ${QUIZ.length}</span>
+      <button class="btn btn-o" id="qnext" disabled>Далее →</button></div>`;
+    card.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{
+      const j=+b.dataset.j; card.querySelectorAll('.qopt').forEach(x=>{x.disabled=true;
+        if(+x.dataset.j===q.c)x.classList.add('ok'); else if(+x.dataset.j===j)x.classList.add('no');});
+      if(j===q.c)score++;
+      document.getElementById('qexp').classList.add('show');
+      const nb=document.getElementById('qnext');nb.disabled=false;
+      nb.textContent=i===QUIZ.length-1?'Результат':'Далее →';
+      nb.onclick=()=>{i++;i<QUIZ.length?draw():fin();};
+    });
+  }
+  function fin(){
+    const p=Math.round(score/QUIZ.length*100);
+    const m=p===100?'🏆 Отлично! Материал усвоен полностью.':p>=70?'👍 Хороший результат!':p>=50?'📚 Повторите разделы 1.1–1.3.':'💪 Пройдите модуль ещё раз.';
+    card.innerHTML=`<div class="qfinal"><div class="score">${score}/${QUIZ.length}</div><p style="font-weight:700;margin:12px 0 20px">${m}</p>
+      <button class="btn btn-g" onclick="initQuiz()">↻ Пройти заново</button></div>`;
+  }
+  draw();
 }
 
-init();
+/* ============ АНИМАЦИИ + ПРОГРЕСС ============ */
+function observe(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  document.getElementById('progress').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';
+});
+
+/* ============ СТАРТ ============ */
+fetch(FILE).then(r=>{if(!r.ok)throw new Error('Файл не найден');return r.text();})
+ .then(t=>render(parse(t)))
+ .catch(e=>document.getElementById('app').innerHTML=`<div class="wrap"><div class="err">❌ ${e.message}. Проверьте, что файл ${FILE} лежит рядом с index.html и сайт открыт через GitHub Pages / Live Server.</div></div>`);
 </script>
 </body>
 </html>

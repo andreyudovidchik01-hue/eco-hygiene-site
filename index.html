@@ -19,10 +19,8 @@ html{scroll-behavior:smooth}
 body{font-family:'Open Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
 h1,h2,h3,h4{font-family:'Montserrat',sans-serif}
 
-/* Прогресс чтения */
 #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--g500),var(--o500));z-index:1200;transition:width .15s}
 
-/* Шапка */
 header.top{position:sticky;top:0;z-index:1100;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .logo{font-family:'Montserrat';font-weight:900;font-size:1.25rem;color:var(--g700);white-space:nowrap}
@@ -31,20 +29,15 @@ header.top{position:sticky;top:0;z-index:1100;background:rgba(255,255,255,.96);b
 .top nav a{text-decoration:none;color:var(--muted);font-weight:700;padding:6px 12px;border-radius:20px;transition:.25s;white-space:nowrap}
 .top nav a:hover,.top nav a.active{background:var(--g100);color:var(--g900)}
 
-/* Обёртка */
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
-/* HERO */
-.hero{padding:70px 24px 50px;text-align:center;background:
-  radial-gradient(900px 400px at 80% -10%,rgba(129,199,132,.25),transparent),
-  radial-gradient(700px 380px at 10% 110%,rgba(255,109,0,.10),transparent)}
+.hero{padding:70px 24px 50px;text-align:center;background:radial-gradient(900px 400px at 80% -10%,rgba(129,199,132,.25),transparent),radial-gradient(700px 380px at 10% 110%,rgba(255,109,0,.10),transparent)}
 .hero .badge{display:inline-block;background:var(--g100);color:var(--g700);font-weight:800;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;padding:8px 18px;border-radius:30px;margin-bottom:22px}
 .hero h1{font-size:clamp(1.9rem,4.2vw,3.1rem);color:var(--g900);line-height:1.15;max-width:900px;margin:0 auto 18px}
 .hero p{max-width:780px;margin:0 auto 30px;font-size:1.08rem;color:var(--muted)}
 .hero .cta{display:inline-block;padding:14px 36px;border-radius:40px;background:linear-gradient(135deg,var(--g500),var(--g700));color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 26px rgba(46,125,50,.35);transition:.25s}
 .hero .cta:hover{transform:translateY(-3px)}
 
-/* СЕКЦИЯ = «экран» как на слайде */
 section.block{padding:56px 0 20px}
 .block-head{display:flex;align-items:center;gap:16px;margin-bottom:8px}
 .block-num{flex-shrink:0;width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;background:var(--g100)}
@@ -55,7 +48,6 @@ section.block{padding:56px 0 20px}
 .intro-list li{margin-bottom:10px;color:#3c463a}
 .intro-list b,.intro-list strong{color:var(--g900)}
 
-/* Сетка карточек */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px;margin-bottom:26px}
 .card{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:var(--shadow);border-top:5px solid var(--g500);transition:.25s}
 .card:hover{transform:translateY(-4px)}
@@ -68,7 +60,6 @@ section.block{padding:56px 0 20px}
 .card li::before{content:'▸';position:absolute;left:2px;top:0;color:var(--g500);font-weight:800}
 .card li b{color:var(--g900)}
 
-/* Таблицы */
 .table-box{background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:30px}
 .table-box .t-head{padding:18px 26px 6px}
 .table-box .t-head h4{color:var(--g900);font-size:1.08rem}
@@ -81,7 +72,6 @@ tr:nth-child(even) td{background:#f8fbf5}
 tr:hover td{background:var(--g50)}
 td:first-child{font-weight:600;color:var(--g900)}
 
-/* Факт-врезки */
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:10px 0 30px}
 .fact{border-radius:16px;padding:22px;color:#fff}
 .fact .big{font-family:'Montserrat';font-weight:900;font-size:1.9rem;margin-bottom:6px}
@@ -91,34 +81,68 @@ td:first-child{font-weight:600;color:var(--g900)}
 .fact.f3{background:linear-gradient(135deg,var(--b700),#0d47a1)}
 .fact.f4{background:linear-gradient(135deg,#6a1b9a,#4a148c)}
 
-/* Лаборатория */
+/* ИНТЕРАКТИВНЫЕ ЛАБОРАТОРИИ */
 .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:30px}
 @media(max-width:900px){.lab-grid{grid-template-columns:1fr}}
 .lab-card{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:28px}
 .lab-card h3{color:var(--g900);font-size:1.15rem;margin-bottom:8px}
 .lab-card .desc{font-size:.92rem;color:var(--muted);margin-bottom:18px}
-.stage{height:190px;border-radius:14px;position:relative;overflow:hidden;background:#cfe8c9;transition:1s;border:1px solid var(--line)}
-.stage .sky{position:absolute;inset:0;transition:1s}
-.stage .city{position:absolute;bottom:0;left:0;right:0;height:55%;display:flex;align-items:flex-end;gap:6px;padding:0 14px}
-.stage .bld{background:#546e7a;border-radius:4px 4px 0 0;flex:1;transition:.5s}
-.stage .smoke{position:absolute;bottom:55%;left:20%;width:34px;height:34px;border-radius:50%;background:rgba(90,90,90,.8);transition:2s;filter:blur(4px)}
-.aqi-line{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-weight:700}
-.aqi-val{font-family:'Montserrat';font-size:1.5rem}
-input[type=range]{width:100%;accent-color:var(--o500);margin:10px 0}
-.btn{padding:11px 26px;border:none;border-radius:30px;font-family:'Open Sans';font-weight:800;font-size:.92rem;cursor:pointer;transition:.25s}
+
+/* Симулятор воздуха - улучшенный */
+.air-sim{height:220px;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(#87ceeb,#cfe8c9);border:1px solid var(--line);transition:1s}
+.air-sim .particle{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(100,100,100,.6);transition:all 2s}
+.air-sim .tree{position:absolute;bottom:0;font-size:2rem;transition:.5s}
+.air-sim .building{position:absolute;bottom:0;background:#546e7a;border-radius:3px 3px 0 0;transition:.5s}
+.air-sim .smoke{position:absolute;bottom:60%;width:20px;height:20px;border-radius:50%;background:rgba(80,80,80,.7);filter:blur(3px);transition:all 1.5s;animation:rise 3s infinite}
+@keyframes rise{0%{transform:translateY(0) scale(1);opacity:.7}100%{transform:translateY(-40px) scale(2);opacity:0}}
+.air-controls{margin-top:16px}
+.air-controls label{display:block;font-weight:700;margin-bottom:8px;font-size:.9rem}
+.air-controls input[type=range]{width:100%;accent-color:var(--o500)}
+.air-stats{display:flex;justify-content:space-between;margin-top:12px;font-size:.85rem}
+.air-stat{flex:1;text-align:center;padding:8px;background:var(--g50);border-radius:8px;margin:0 4px}
+.air-stat .val{font-family:'Montserrat';font-weight:900;font-size:1.3rem;display:block}
+
+/* Опыт с водой - улучшенный */
+.water-sim{height:220px;border-radius:14px;background:linear-gradient(#e3f2fd,#bbdefb);position:relative;overflow:hidden;border:1px solid var(--line)}
+.water-sim .water-body{position:absolute;inset:0;transition:2s}
+.water-sim .particle{position:absolute;width:8px;height:8px;border-radius:50%;background:#5d4037;transition:all 2s}
+.water-sim .filter{position:absolute;bottom:0;left:0;right:0;height:30px;background:repeating-linear-gradient(45deg,#d7ccc8,#d7ccc8 10px,#bcaaa4 10px,#bcaaa4 20px);opacity:0;transition:.5s}
+.water-steps{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.water-step{font-size:.78rem;font-weight:700;padding:7px 14px;border-radius:20px;background:#eee;color:#888;transition:.4s}
+.water-step.done{background:var(--g100);color:var(--g700)}
+.water-step.now{background:var(--o100);color:var(--o700);box-shadow:0 0 0 2px var(--o500)}
+.water-status{margin-top:12px;font-weight:700;color:var(--g900);min-height:22px;font-size:.92rem}
+
+.btn{padding:11px 26px;border:none;border-radius:30px;font-family:'Open Sans';font-weight:800;font-size:.92rem;cursor:pointer;transition:.25s;margin-top:12px}
 .btn-g{background:var(--g500);color:#fff}
 .btn-o{background:var(--o500);color:#fff}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-/* вода */
-.wstage{height:190px;border-radius:14px;background:linear-gradient(#e3f2fd,#bbdefb);position:relative;overflow:hidden;border:1px solid var(--line)}
-.wbody{position:absolute;inset:0;transition:2s}
-.particle{position:absolute;width:7px;height:7px;border-radius:50%;background:#5d4037;transition:3s}
-.wsteps{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.wstep{font-size:.78rem;font-weight:700;padding:7px 14px;border-radius:20px;background:#eee;color:#888;transition:.4s}
-.wstep.done{background:var(--g100);color:var(--g700)}
-.wstep.now{background:var(--o100);color:var(--o700);box-shadow:0 0 0 2px var(--o500)}
-.wstatus{margin-top:12px;font-weight:700;color:var(--g900);min-height:22px;font-size:.92rem}
+
+/* Интерактивная схема источников загрязнения */
+.pollution-map{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:28px;margin-bottom:30px}
+.pollution-map h3{color:var(--g900);margin-bottom:16px}
+.map-container{position:relative;height:300px;background:var(--g50);border-radius:14px;overflow:hidden}
+.map-point{position:absolute;width:40px;height:40px;border-radius:50%;cursor:pointer;transition:.3s;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.map-point:hover{transform:scale(1.2)}
+.map-point.active{box-shadow:0 0 0 4px var(--o500)}
+.map-point.industry{background:#ff7043}
+.map-point.transport{background:#42a5f5}
+.map-point.agriculture{background:#66bb6a}
+.map-point.household{background:#ab47bc}
+.map-info{margin-top:16px;padding:16px;background:var(--g50);border-radius:12px;min-height:60px}
+.map-info h4{color:var(--g900);margin-bottom:8px}
+
+/* Калькулятор воды */
+.water-calc{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:28px;margin-bottom:30px}
+.water-calc h3{color:var(--g900);margin-bottom:16px}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:600px){.calc-row{grid-template-columns:1fr}}
+.calc-input label{display:block;font-weight:700;margin-bottom:6px;font-size:.9rem}
+.calc-input input,.calc-input select{width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;font-family:'Open Sans';font-size:.95rem}
+.calc-input input:focus,.calc-input select:focus{outline:none;border-color:var(--g500)}
+.calc-result{margin-top:16px;padding:16px;background:var(--g100);border-radius:12px;text-align:center}
+.calc-result .big{font-family:'Montserrat';font-weight:900;font-size:2rem;color:var(--g700)}
 
 /* Квиз */
 .quiz-card{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:34px;max-width:780px}
@@ -138,7 +162,6 @@ input[type=range]{width:100%;accent-color:var(--o500);margin:10px 0}
 .qfinal{text-align:center;padding:20px}
 .qfinal .score{font-family:'Montserrat';font-weight:900;font-size:3.4rem;background:linear-gradient(135deg,var(--g500),var(--o500));-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* Появление */
 .reveal{opacity:0;transform:translateY(22px);transition:.6s}
 .reveal.vis{opacity:1;transform:none}
 
@@ -163,10 +186,9 @@ footer small{display:block;margin-top:8px;opacity:.6;font-size:.78rem}
 <div id="app"><div class="loader"><div class="spin"></div><p>Загрузка учебного модуля…</p></div></div>
 
 <footer>© 2026 · Гигиена окружающей среды · Учебный интерактивный модуль
-<small>Материал носит образовательный характер. Для медицинских рекомендаций обращайтесь к специалисту.</small></footer>
+<small>Материал носит образовательный характер.</small></footer>
 
 <script>
-/* ============ ПАРСЕР ФАЙЛА ============ */
 const FILE='gigiena_okruzhayushchey_sredy.txt';
 const SKIP=[/Полный комплект текстов/,/This is for informational/];
 
@@ -214,12 +236,10 @@ function parse(text){
   return doc;
 }
 
-/* ============ РЕНДЕР ============ */
 const ICONS={'ВВЕДЕНИЕ':'🤝','РАЗДЕЛ 1.1':'💨','РАЗДЕЛ 1.2':'💧','РАЗДЕЛ 1.3':'🌱','БЛОК САМОПРОВЕРКИ':'📝'};
 const icon=t=>{for(const k in ICONS)if(t.startsWith(k))return ICONS[k];return '📄';};
 const short=t=>t.replace(/^(ВВЕДЕНИЕ|РАЗДЕЛ\s*[\d.]+|БЛОК САМОПРОВЕРКИ)[:.]*\s*/,'').slice(0,26);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-// выделение "Термин:" в начале пункта
 const fmt=s=>{const m=s.match(/^([А-ЯЁ][^:]{0,60}):\s(.+)$/);return m?`<b>${esc(m[1])}:</b> ${esc(m[2])}`:esc(s);};
 
 function render(doc){
@@ -257,33 +277,84 @@ function render(doc){
     h+=`</div></section>`;
   });
 
-  /* Факты + лаборатория + квиз */
   h+=`<section class="block" id="lab"><div class="wrap">
-    <div class="block-head reveal"><div class="block-num">🔬</div><h2>Виртуальная лаборатория и факты</h2></div>
+    <div class="block-head reveal"><div class="block-num">🔬</div><h2>Интерактивные лаборатории</h2></div>
     <div class="block-rule reveal"></div>
+    
     <div class="facts">
       <div class="fact f1 reveal"><div class="big">4000 vs 40–400</div><p>лёгких ионов воздуха в 1 см³: сельская местность против промышленных городов</p></div>
-      <div class="fact f2 reveal"><div class="big">3,3 млн т</div><p>общих выбросов в атмосферу Беларуси ежегодно — главные загрязнители: пыль, оксиды углерода, серы и азота</p></div>
-      <div class="fact f3 reveal"><div class="big">1129 млн м³</div><p>сточных вод сбрасывается в поверхностные водоёмы РБ: 69 % бытовых, 28 % промышленных</p></div>
-      <div class="fact f4 reveal"><div class="big">Десятки лет</div><p>споры сибирской язвы сохраняются в почве; яйца аскариды — до года, вирусы полиомиелита — до 150 дней</p></div>
+      <div class="fact f2 reveal"><div class="big">3,3 млн т</div><p>общих выбросов в атмосферу Беларуси ежегодно</p></div>
+      <div class="fact f3 reveal"><div class="big">1129 млн м³</div><p>сточных вод сбрасывается в поверхностные водоёмы РБ</p></div>
+      <div class="fact f4 reveal"><div class="big">Десятки лет</div><p>споры сибирской язвы сохраняются в почве</p></div>
     </div>
+
     <div class="lab-grid">
-      <div class="lab-card reveal"><h3>💨 Симулятор: город vs лес</h3>
-        <p class="desc">Двигайте ползунок — наблюдайте, как количество предприятий влияет на индекс качества воздуха (АКИ) и прозрачность неба.</p>
-        <div class="stage" id="astage"><div class="sky" id="asky"></div><div class="smoke" id="asmoke"></div>
-          <div class="city"><div class="bld" style="height:60%"></div><div class="bld" style="height:85%"></div><div class="bld" style="height:50%"></div><div class="bld" style="height:75%"></div></div></div>
-        <input type="range" id="arange" min="0" max="100" value="20">
-        <div class="aqi-line"><span>Инд. качества воздуха:</span><span class="aqi-val" id="aqi">—</span></div>
-        <div class="wstatus" id="astat"></div>
-      </div>
-      <div class="lab-card reveal"><h3>💧 Опыт: очистка воды</h3>
-        <p class="desc">Запустите этапы водоподготовки: коагуляция → отстаивание → фильтрация → обеззараживание.</p>
-        <div class="wstage" id="wstage"><div class="wbody" id="wbody"></div></div>
-        <div class="wsteps" id="wsteps">
-          <span class="wstep" data-i="0">Коагуляция</span><span class="wstep" data-i="1">Отстаивание</span><span class="wstep" data-i="2">Фильтрация</span><span class="wstep" data-i="3">Хлорирование</span>
+      <div class="lab-card reveal">
+        <h3>💨 Симулятор: качество воздуха</h3>
+        <p class="desc">Двигайте ползунок — наблюдайте, как количество предприятий влияет на воздух. Частицы загрязнения появляются в реальном времени.</p>
+        <div class="air-sim" id="air-sim"></div>
+        <div class="air-controls">
+          <label>Количество предприятий: <span id="factory-count">2</span></label>
+          <input type="range" id="air-range" min="0" max="10" value="2">
         </div>
-        <div class="wstatus" id="wstat">Вода загрязнена взвесью и микроорганизмами</div>
-        <button class="btn btn-g" id="wbtn" onclick="runWater()">▶ Запустить очистку</button>
+        <div class="air-stats">
+          <div class="air-stat"><span class="val" id="aqi-val">45</span>АКИ</div>
+          <div class="air-stat"><span class="val" id="ion-val">3500</span>ионов/см³</div>
+          <div class="air-stat"><span class="val" id="health-val">✓</span>Здоровье</div>
+        </div>
+      </div>
+
+      <div class="lab-card reveal">
+        <h3>💧 Опыт: очистка воды</h3>
+        <p class="desc">Запустите этапы водоподготовки: коагуляция → отстаивание → фильтрация → обеззараживание.</p>
+        <div class="water-sim" id="water-sim"><div class="water-body" id="water-body"></div><div class="filter" id="water-filter"></div></div>
+        <div class="water-steps" id="water-steps">
+          <span class="water-step" data-i="0">Коагуляция</span>
+          <span class="water-step" data-i="1">Отстаивание</span>
+          <span class="water-step" data-i="2">Фильтрация</span>
+          <span class="water-step" data-i="3">Хлорирование</span>
+        </div>
+        <div class="water-status" id="water-status">Вода загрязнена взвесью и микроорганизмами</div>
+        <button class="btn btn-g" id="water-btn" onclick="runWater()">▶ Запустить очистку</button>
+      </div>
+    </div>
+
+    <div class="pollution-map reveal">
+      <h3>🗺️ Интерактивная карта источников загрязнения</h3>
+      <p class="desc">Нажмите на точку, чтобы узнать о типе загрязнения</p>
+      <div class="map-container" id="map-container">
+        <div class="map-point industry" style="top:30%;left:20%" data-type="industry">🏭</div>
+        <div class="map-point transport" style="top:50%;left:40%" data-type="transport">🚗</div>
+        <div class="map-point agriculture" style="top:40%;left:70%" data-type="agriculture">🌾</div>
+        <div class="map-point household" style="top:60%;left:80%" data-type="household">🏠</div>
+      </div>
+      <div class="map-info" id="map-info">
+        <h4>Выберите источник загрязнения</h4>
+        <p>Нажмите на любую точку на карте</p>
+      </div>
+    </div>
+
+    <div class="water-calc reveal">
+      <h3>💧 Калькулятор потребления воды</h3>
+      <p class="desc">Рассчитайте суточную потребность в воде</p>
+      <div class="calc-row">
+        <div class="calc-input">
+          <label>Вес (кг)</label>
+          <input type="number" id="calc-weight" value="70" min="30" max="200">
+        </div>
+        <div class="calc-input">
+          <label>Активность</label>
+          <select id="calc-activity">
+            <option value="30">Минимальная (сидячий образ жизни)</option>
+            <option value="35" selected>Умеренная (прогулки, лёгкая работа)</option>
+            <option value="40">Высокая (спорт, физический труд)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-o" onclick="calcWater()">Рассчитать</button>
+      <div class="calc-result" id="calc-result" style="display:none">
+        <div class="big" id="calc-liters">—</div>
+        <p>литров воды в день</p>
       </div>
     </div>
   </div></section>
@@ -295,60 +366,201 @@ function render(doc){
   </div></section>`;
 
   app.innerHTML=h;
-  initAqi(); initQuiz(); observe();
+  initAirSim(); initMap(); initQuiz(); observe();
 }
 
-/* ============ СИМУЛЯТОР ВОЗДУХА ============ */
-function initAqi(){
-  const r=document.getElementById('arange'),sky=document.getElementById('asky'),
-        smoke=document.getElementById('asmoke'),val=document.getElementById('aqi'),
-        stat=document.getElementById('astat');
-  function upd(){
-    const v=+r.value, aqi=Math.round(20+v*4.8);
-    sky.style.background=`linear-gradient(rgba(${120+v},${190-v*1.4},${230-v*1.6},0.0),rgba(${120+v},${190-v*1.4},${230-v*1.6},0.0)),linear-gradient(#87ceeb,#cfe8c9)`;
-    sky.style.filter=`sepia(${v*0.6}%) grayscale(${v*0.4}%)`;
-    smoke.style.opacity=v/100; smoke.style.transform=`translateY(${-v*0.9}px) scale(${0.6+v/60})`;
-    val.textContent=aqi;
-    let c='var(--g500)',t='Чисто, как в лесу 🌲';
-    if(aqi>150){c='var(--o500)';t='Вредно для чувствительных групп ⚠️';}
-    if(aqi>250){c='var(--r700)';t='Опасно! Длительное воздействие вредно ☣️';}
-    val.style.color=c; stat.textContent=t; stat.style.color=c;
+/* СИМУЛЯТОР ВОЗДУХА - УЛУЧШЕННЫЙ */
+function initAirSim(){
+  const sim=document.getElementById('air-sim');
+  const range=document.getElementById('air-range');
+  const countLabel=document.getElementById('factory-count');
+  const aqiVal=document.getElementById('aqi-val');
+  const ionVal=document.getElementById('ion-val');
+  const healthVal=document.getElementById('health-val');
+  
+  let particles=[];
+  let factories=2;
+  
+  function clearSim(){
+    sim.innerHTML='';
+    particles=[];
+    // Добавляем деревья
+    for(let i=0;i<5;i++){
+      const tree=document.createElement('div');
+      tree.className='tree';
+      tree.textContent='🌳';
+      tree.style.left=(10+i*18)+'%';
+      sim.appendChild(tree);
+    }
   }
-  r.addEventListener('input',upd); upd();
+  
+  function addFactory(){
+    const bld=document.createElement('div');
+    bld.className='building';
+    bld.style.width='30px';
+    bld.style.height=(60+Math.random()*40)+'px';
+    bld.style.left=(20+Math.random()*60)+'%';
+    sim.appendChild(bld);
+    
+    // Дым
+    const smoke=document.createElement('div');
+    smoke.className='smoke';
+    smoke.style.left=(parseInt(bld.style.left)+10)+'%';
+    sim.appendChild(smoke);
+  }
+  
+  function addParticle(){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.top=Math.random()*100+'%';
+    p.style.opacity=Math.random()*0.5+0.3;
+    sim.appendChild(p);
+    particles.push(p);
+  }
+  
+  function updateSim(){
+    factories=+range.value;
+    countLabel.textContent=factories;
+    
+    // Очищаем и перестраиваем
+    clearSim();
+    for(let i=0;i<factories;i++) addFactory();
+    
+    // Частицы загрязнения
+    const particleCount=factories*8;
+    for(let i=0;i<particleCount;i++) addParticle();
+    
+    // Статистика
+    const aqi=20+factories*45;
+    const ions=Math.max(100,4000-factories*350);
+    
+    aqiVal.textContent=aqi;
+    ionVal.textContent=ions;
+    
+    if(aqi<100){
+      aqiVal.style.color='var(--g500)';
+      healthVal.textContent='✓';
+      healthVal.style.color='var(--g500)';
+      sim.style.background='linear-gradient(#87ceeb,#cfe8c9)';
+    }else if(aqi<250){
+      aqiVal.style.color='var(--o500)';
+      healthVal.textContent='⚠';
+      healthVal.style.color='var(--o500)';
+      sim.style.background='linear-gradient(#d4c5a9,#b8a88a)';
+    }else{
+      aqiVal.style.color='var(--r700)';
+      healthVal.textContent='☣';
+      healthVal.style.color='var(--r700)';
+      sim.style.background='linear-gradient(#a89080,#8b7355)';
+    }
+  }
+  
+  range.addEventListener('input',updateSim);
+  updateSim();
 }
 
-/* ============ ОПЫТ С ВОДОЙ ============ */
+/* КАРТА ЗАГРЯЗНЕНИЙ */
+function initMap(){
+  const points=document.querySelectorAll('.map-point');
+  const info=document.getElementById('map-info');
+  const data={
+    industry:{title:'🏭 Промышленные предприятия',text:'Выбрасывают оксиды углерода, серы, азота, тяжёлые металлы. Основные источники: металлургия, химическая промышленность, ТЭЦ.'},
+    transport:{title:'🚗 Транспорт',text:'Автомобили выделяют оксиды углерода, углеводороды, сажу. В крупных городах — до 80% загрязнения воздуха.'},
+    agriculture:{title:'🌾 Сельское хозяйство',text:'Пестициды, удобрения, аммиак от животноводства. Загрязняют почву и водоёмы.'},
+    household:{title:'🏠 Коммунально-бытовые объекты',text:'Твёрдые бытовые отходы, сточные воды, микропластик. Загрязняют почву и воду.'}
+  };
+  
+  points.forEach(p=>{
+    p.addEventListener('click',()=>{
+      points.forEach(x=>x.classList.remove('active'));
+      p.classList.add('active');
+      const type=p.dataset.type;
+      const d=data[type];
+      info.innerHTML=`<h4>${d.title}</h4><p>${d.text}</p>`;
+    });
+  });
+}
+
+/* ОПЫТ С ВОДОЙ */
 let wRunning=false;
 function runWater(){
   if(wRunning)return; wRunning=true;
-  const body=document.getElementById('wbody'),stat=document.getElementById('wstat'),
-        steps=[...document.querySelectorAll('.wstep')],btn=document.getElementById('wbtn');
-  btn.disabled=true; body.innerHTML='';
-  for(let i=0;i<40;i++){const p=document.createElement('div');p.className='particle';
-    p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';body.appendChild(p);}
+  const sim=document.getElementById('water-sim');
+  const body=document.getElementById('water-body');
+  const filter=document.getElementById('water-filter');
+  const status=document.getElementById('water-status');
+  const steps=[...document.querySelectorAll('.water-step')];
+  const btn=document.getElementById('water-btn');
+  
+  btn.disabled=true;
+  body.innerHTML='';
+  filter.style.opacity='0';
+  
+  // Создаём частицы загрязнения
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.top=Math.random()*100+'%';
+    body.appendChild(p);
+  }
   body.style.background='rgba(121,85,72,.55)';
+  
   const seq=[
     ['Коагуляция: добавлен коагулянт — частицы слипаются в хлопья…',1],
     ['Отстаивание: хлопья оседают на дно…',2],
     ['Фильтрация: вода проходит через фильтры…',3],
     ['Обеззараживание хлором — вода безопасна ✅',4]
   ];
+  
   let k=0;
   function tick(){
-    if(k>=seq.length){btn.textContent='↻ Повторить';btn.disabled=false;wRunning=false;return;}
-    steps.forEach((s,i)=>{s.classList.toggle('done',i<k);s.classList.toggle('now',i===k);});
-    stat.textContent=seq[k][0];
+    if(k>=seq.length){
+      btn.textContent='↻ Повторить';
+      btn.disabled=false;
+      wRunning=false;
+      return;
+    }
+    steps.forEach((s,i)=>{
+      s.classList.toggle('done',i<k);
+      s.classList.toggle('now',i===k);
+    });
+    status.textContent=seq[k][0];
+    
     const ps=body.querySelectorAll('.particle');
-    if(k===1)ps.forEach(p=>{p.style.width='14px';p.style.height='14px';});
-    if(k===2)ps.forEach(p=>{p.style.top=(80+Math.random()*15)+'%';p.style.opacity=.4;});
-    if(k===3){body.style.background='rgba(121,85,72,.15)';ps.forEach(p=>p.style.opacity=.1);}
-    if(k===4){body.style.background='rgba(33,150,243,.18)';ps.forEach(p=>p.remove());}
-    k++; setTimeout(tick,1600);
+    if(k===1){
+      ps.forEach(p=>{p.style.width='14px';p.style.height='14px';});
+    }
+    if(k===2){
+      ps.forEach(p=>{p.style.top=(80+Math.random()*15)+'%';p.style.opacity=.4;});
+      filter.style.opacity='1';
+    }
+    if(k===3){
+      body.style.background='rgba(121,85,72,.15)';
+      ps.forEach(p=>p.style.opacity=.1);
+    }
+    if(k===4){
+      body.style.background='rgba(33,150,243,.18)';
+      ps.forEach(p=>p.remove());
+      filter.style.opacity='0';
+    }
+    k++;
+    setTimeout(tick,1600);
   }
   tick();
 }
 
-/* ============ КВИЗ ============ */
+/* КАЛЬКУЛЯТОР ВОДЫ */
+function calcWater(){
+  const weight=+document.getElementById('calc-weight').value;
+  const activity=+document.getElementById('calc-activity').value;
+  const liters=(weight*activity/1000).toFixed(1);
+  document.getElementById('calc-liters').textContent=liters;
+  document.getElementById('calc-result').style.display='block';
+}
+
+/* КВИЗ */
 const QUIZ=[
  {q:'Какая относительная влажность воздуха считается оптимальной для человека?',o:['20 %','50 % (40–60 %)','80 %','100 %'],c:1,e:'Оптимальна 50 % (40–60 %). Ниже 20 % пересыхают слизистые, высокая влажность нарушает терморегуляцию.'},
  {q:'При каком содержании кислорода в воздухе наступает смерть?',o:['17 %','11 %','7–8 %','20 %'],c:2,e:'Снижение до 17 % учащает пульс, до 11 % снижает работоспособность, до 7–8 % ведёт к смерти.'},
@@ -385,7 +597,6 @@ function initQuiz(){
   draw();
 }
 
-/* ============ АНИМАЦИИ + ПРОГРЕСС ============ */
 function observe(){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}}),{threshold:.1});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
@@ -395,10 +606,9 @@ window.addEventListener('scroll',()=>{
   document.getElementById('progress').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';
 });
 
-/* ============ СТАРТ ============ */
 fetch(FILE).then(r=>{if(!r.ok)throw new Error('Файл не найден');return r.text();})
  .then(t=>render(parse(t)))
- .catch(e=>document.getElementById('app').innerHTML=`<div class="wrap"><div class="err">❌ ${e.message}. Проверьте, что файл ${FILE} лежит рядом с index.html и сайт открыт через GitHub Pages / Live Server.</div></div>`);
+ .catch(e=>document.getElementById('app').innerHTML=`<div class="wrap"><div class="err">❌ ${e.message}. Проверьте, что файл ${FILE} лежит рядом с index.html.</div></div>`);
 </script>
 </body>
 </html>
